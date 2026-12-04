@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TimeFlow</title>
+<meta name="description" content="TimeFlow — Take control of your time. Focus on what matters.">
+<meta name="theme-color" content="#0B7A75">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="nav"><div class="brand"><span class="logo"></span>TimeFlow</div><nav id="links"></nav></aside>
+<div class="wrap">
+<header class="top"><button class="ico" id="bLang" aria-label="Language"></button><button class="ico" id="bTheme" aria-label="Theme"></button></header>
+<main>
+
+<section class="view" id="v-dashboard">
+  <h1 id="hello"></h1><p class="muted" id="today"></p><p class="tag" data-i="tag"></p>
+  <div class="stats" id="dStats"></div>
+  <div class="cols">
+    <div class="card"><h2 data-i="top"></h2><ul class="list" id="top"></ul></div>
+    <div class="card"><h2 data-i="goals"></h2>
+      <form id="fGoal" class="row"><input id="goalIn" data-p="goal_ph" maxlength="120" required><button class="btn" data-i="add"></button></form>
+      <ul class="list" id="goals"></ul></div>
+    <div class="card quote"><blockquote id="quote" title="↻"></blockquote></div>
+    <div class="card"><h2 data-i="quick"></h2><div class="quick" id="quick"></div></div>
+    <div class="card"><h2 data-i="tips"></h2><ul class="tips" id="tipList"></ul></div>
+  </div>
+</section>
+
+<section class="view" id="v-tasks" hidden>
+  <div class="head"><h1 data-i="n_tasks"></h1><button class="btn" data-a="nt" data-i="new_task"></button></div>
+  <div class="filters">
+    <input id="q" type="search" data-p="search">
+    <select id="fStat"></select><select id="fCat"></select><select id="fSort"></select>
+  </div>
+  <ul class="tasks" id="taskList"></ul>
+  <div class="empty" id="taskEmpty" hidden><h2 data-i="empty_t"></h2><p data-i="empty_d"></p><button class="btn" data-a="nt" data-i="new_task"></button></div>
+</section>
+
+<section class="view" id="v-timer" hidden>
+  <h1 data-i="n_timer"></h1>
+  <div class="card timer">
+    <div class="modes" id="modes"><button data-m="focus" data-i="m_focus"></button><button data-m="short" data-i="m_short"></button><button data-m="long" data-i="m_long"></button></div>
+    <div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90" class="trk"/><circle cx="100" cy="100" r="90" class="prg" id="ring"/></svg><div><div id="clock" role="timer">25:00</div><div class="muted" id="sess"></div></div></div>
+    <div class="row c"><button class="btn" id="bStart"></button><button class="btn ghost" id="bReset" data-i="reset_t"></button></div>
+    <p class="muted" id="cnt"></p>
+  </div>
+</section>
+
+<section class="view" id="v-week" hidden>
+  <div class="head"><h1 data-i="n_week"></h1><button class="btn" data-a="bn" data-i="new_block"></button></div>
+  <div class="legend" id="legend"></div>
+  <div class="week" id="weekGrid"></div>
+</section>
+
+<section class="view" id="v-stats" hidden>
+  <h1 data-i="n_stats"></h1>
+  <div class="stats" id="stCards"></div>
+  <div class="cols">
+    <div class="card"><h2 data-i="w_focus"></h2><div class="bars" id="chart1"></div></div>
+    <div class="card"><h2 data-i="w_tasks"></h2><div class="bars" id="chart2"></div></div>
+    <div class="card"><h2 data-i="hist"></h2><ul class="list" id="hist"></ul></div>
+  </div>
+</section>
+
+<section class="view" id="v-discover" hidden>
+  <h1 data-i="dis_t"></h1><p class="lead" data-i="dis_p"></p>
+  <div class="cols three" id="princ"></div>
+  <div class="card qr">
+    <div class="qrbox" role="img" aria-label="QR code placeholder"><span data-i="qr_ph"></span></div>
+    <div><h2 data-i="qr_scan"></h2><p class="muted" data-i="qr_url"></p><code>https://YOUR-USERNAME.github.io/timeflow/</code></div>
+  </div>
+</section>
+
+<section class="view" id="v-settings" hidden>
+  <h1 data-i="n_settings"></h1>
+  <div class="card set">
+    <label><span data-i="set_name"></span><input id="sName" maxlength="40" data-p="set_name_ph"></label>
+    <label><span data-i="set_theme"></span><select id="sTheme"><option value="light" data-i="light"></option><option value="dark" data-i="dark"></option></select></label>
+    <label><span data-i="set_lang"></span><select id="sLang"><option value="fr">Français</option><option value="en">English</option></select></label>
+    <label><span data-i="d_focus"></span><input id="dF" type="number" min="1" max="180"></label>
+    <label><span data-i="d_short"></span><input id="dS" type="number" min="1" max="60"></label>
+    <label><span data-i="d_long"></span><input id="dL" type="number" min="1" max="120"></label>
+    <label class="inl"><input id="sSound" type="checkbox"><span data-i="set_sound"></span></label>
+  </div>
+  <div class="card"><h2 data-i="data"></h2><div class="row wrapr">
+    <button class="btn ghost" id="bExp" data-i="export"></button>
+    <button class="btn ghost" id="bImp" data-i="import"></button><input type="file" id="fImp" accept="application/json,.json" hidden>
+    <button class="btn danger" id="bRes" data-i="reset"></button></div></div>
+</section>
+
+</main></div>
+
+<dialog id="dTask"><form id="fTask"><h2 id="tHead"></h2><input type="hidden" name="tI">
+  <label><span data-i="f_title"></span><input name="tT" maxlength="100" required></label>
+  <label><span data-i="f_desc"></span><textarea name="tD" rows="2" maxlength="300"></textarea></label>
+  <div class="two"><label><span data-i="f_pri"></span><select name="tP"></select></label><label><span data-i="f_cat"></span><select name="tC"></select></label></div>
+  <label><span data-i="f_due"></span><input type="date" name="tU"></label>
+  <div class="row end"><button type="button" class="btn ghost" data-close data-i="cancel"></button><button class="btn" data-i="save"></button></div></form></dialog>
+
+<dialog id="dBlock"><form id="fBlock"><h2 id="bHead"></h2><input type="hidden" name="bI">
+  <label><span data-i="f_title"></span><input name="bT" maxlength="80" required></label>
+  <div class="two"><label><span data-i="f_day"></span><select name="bDay"></select></label><label><span data-i="f_cat"></span><select name="bC"></select></label></div>
+  <div class="two"><label><span data-i="f_start"></span><input type="time" name="bS" required></label><label><span data-i="f_end"></span><input type="time" name="bE" required></label></div>
+  <div class="row end"><button type="button" class="btn ghost" data-close data-i="cancel"></button><button class="btn" data-i="save"></button></div></form></dialog>
+
+<dialog id="dConf"><p id="cMsg"></p><div class="row end"><button class="btn ghost" id="cNo" data-i="cancel"></button><button class="btn danger" id="cOk" data-i="confirm"></button></div></dialog>
+
+<dialog id="dOnb"><h2 data-i="ob_t"></h2><ol class="ob"><li data-i="ob1"></li><li data-i="ob2"></li><li data-i="ob3"></li></ol><div class="row end"><button class="btn" id="obGo" data-i="ob_go"></button></div></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
